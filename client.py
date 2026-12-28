@@ -1,0 +1,21 @@
+import socket
+IP = "127.0.0.1"
+Port = 5000
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client_socket.connect((IP, Port))
+print("Connected to the server.")
+message = client_socket.recv(1024).decode()
+print(message)
+client_socket.send("ok".encode())
+message = client_socket.recv(1024).decode()
+print(message)
+num1 = input()
+client_socket.send(num1.encode())
+message = client_socket.recv(1024).decode()
+print(message)
+num2 = input()
+client_socket.send(num2.encode())
+result = client_socket.recv(1024).decode()
+print("Result:", result)
+client_socket.close()
+print("Connection closed.")
